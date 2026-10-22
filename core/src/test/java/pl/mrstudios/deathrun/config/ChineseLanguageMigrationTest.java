@@ -8,6 +8,16 @@ import java.nio.file.Files;
 import static org.junit.jupiter.api.Assertions.*;
 
 class ChineseLanguageMigrationTest {
+    @Test void setupHelpAddsMissingCommandsOnceAndPreservesCustomLines() {
+        var language = new LanguageConfiguration();
+        language.commandHelpSetupLines = java.util.List.of("自定义设置说明", "/dr runnerstart <map> 我的说明");
+        assertTrue(ConfigurationFactory.upgradeSetupHelp(language));
+        assertEquals("自定义设置说明",language.commandHelpSetupLines.getFirst());
+        assertEquals("/dr runnerstart <map> 我的说明",language.commandHelpSetupLines.get(1));
+        assertEquals(3,language.commandHelpSetupLines.size());
+        assertTrue(language.commandHelpSetupLines.get(2).contains("/dr cp setspawn "));
+        assertFalse(ConfigurationFactory.upgradeSetupHelp(language));
+    }
     @TempDir Path directory;
     @Test void existingEnglishTextIsBackedUpAndChinesePersistsWithoutResettingOptions() throws Exception {
         Path file = directory.resolve("language.yml");

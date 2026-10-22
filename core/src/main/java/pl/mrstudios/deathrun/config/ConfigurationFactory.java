@@ -38,6 +38,7 @@ public record ConfigurationFactory(
         );
         if (config instanceof LanguageConfiguration language) {
             boolean changed=upgradeChineseText(language,file.toPath());
+            changed |= upgradeSetupHelp(language);
             var rules=language.chatMessageArenaRules.stream()
                     .map(line -> line.replace("初始 <green>2 条生命</green>","初始 <green><startLives> 条生命</green>"))
                     .toList();
@@ -45,6 +46,20 @@ public record ConfigurationFactory(
             if(changed) config.save();
         }
         return config;
+    }
+
+    /** Append newly available setup commands without replacing existing customized help. */
+    public static boolean upgradeSetupHelp(LanguageConfiguration language) {
+        var lines = new java.util.ArrayList<>(language.commandHelpSetupLines);
+        boolean changed = false;
+        for (String command : java.util.List.of("/dr runnerstart ", "/dr cp setspawn ")) {
+            if (lines.stream().anyMatch(line -> line.contains(command))) continue;
+            new LanguageConfiguration().commandHelpSetupLines.stream()
+                    .filter(line -> line.contains(command)).findFirst().ifPresent(lines::add);
+            changed = true;
+        }
+        if (changed) language.commandHelpSetupLines = lines;
+        return changed;
     }
 
     public static boolean upgradeChineseText(LanguageConfiguration language, Path file) {

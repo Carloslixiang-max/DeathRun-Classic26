@@ -1996,8 +1996,6 @@ public class CommandDeathRun {
         if (removedIndex >= 0 && removedIndex < map.arenaCheckpointPoints.size())
             map.arenaCheckpointPoints.remove(removedIndex);
         this.normalizeCheckpointIds(map);
-        if (map.arenaFinishCheckpointId != null && map.arenaFinishCheckpointId == removed.id())
-            map.arenaFinishCheckpointId = null;
         this.configuration.map().save();
         this.message(player, this.configuration.language().commandMessageCheckpointDeleted
             .replace("<checkpoint>", String.valueOf(this.displayCheckpointNumber(map, removed.id())))
@@ -2251,35 +2249,8 @@ public class CommandDeathRun {
 
     @Execute(name = "cp move")
     @Permission("mrstudios.command.deathrun.setup")
-    public void setupCheckpointMove(
-            @Context Player player,
-            @Arg("id") int checkpointId
-    ) {
-        MapConfiguration.MapDefinition map = this.selectedMapForSetup(player, true);
-        if (map == null || !this.playerInConfiguredMapWorld(player, map))
-            return;
-
-        for (int i = 0; i < map.arenaCheckpoints.size(); i++) {
-            Checkpoint checkpoint = map.arenaCheckpoints.get(i);
-            if (checkpoint.id() != checkpointId)
-                continue;
-
-            map.arenaCheckpoints.set(i, new Checkpoint(
-                    checkpoint.id(),
-                    player.getLocation().toCenterLocation(),
-                    checkpoint.locations(),
-                    checkpoint.name()
-            ));
-                this.configuration.map().save();
-
-            this.message(player, this.configuration.language().commandMessageCheckpointMoved
-                    .replace("<checkpoint>", String.valueOf(this.displayCheckpointNumber(map, checkpoint.id()))));
-            return;
-        }
-
-        this.message(player, this.configuration.language().commandMessageCheckpointNotFound
-                .replace("<checkpoint>", String.valueOf(checkpointId))
-                .replace("<map>", this.safe(map.id)));
+    public void setupCheckpointMove(@Context Player player, @Arg("id") int checkpointId) {
+        this.setCheckpointSpawn(player, checkpointId);
     }
 
     @Execute(name = "cp setregion")
@@ -2424,7 +2395,9 @@ public class CommandDeathRun {
         if (this.spawnAt(player, role, spawns, index) == null)
             return;
 
-        spawns.set(index - 1, player.getLocation().clone());
+        Location target = this.safeSetupSpawn(player);
+        if (target == null) return;
+        spawns.set(index - 1, target);
         this.markCustomRoleSpawns(map, role);
         this.configuration.map().save();
         this.message(player, this.configuration.language().commandMessageRoleSpawnMoved
@@ -2483,7 +2456,9 @@ public class CommandDeathRun {
         if (!this.playerInConfiguredMapWorld(player, map))
             return;
 
-        this.spawnLocations(map, role).add(player.getLocation().clone());
+        Location target = this.safeSetupSpawn(player);
+        if (target == null) return;
+        this.spawnLocations(map, role).add(target);
         this.markCustomRoleSpawns(map, role);
         this.configuration.map().save();
         this.message(player, this.configuration.language().commandMessageRoleSpawnAdded.replace("<role>", role.name()));
@@ -2498,16 +2473,17 @@ public class CommandDeathRun {
     @Permission("mrstudios.command.deathrun.setup")
     public void setRunnerMainStart(@Context Player player,@Arg("map") String mapId) {
         var map=this.configuration.map().getMapById(mapId);
-        if(map==null || !this.playerInConfiguredMapWorld(player,map)) return;
+        if (map == null) {
+            this.message(player, this.configuration.language().commandMessageSetupMapMissing.replace("<map>", this.safe(mapId)));
+            return;
+        }
+        if (!this.playerInConfiguredMapWorld(player,map)) return;
         var runtime=this.arenaManager.runtimeByMapId(map.id);
         if(runtime!=null && runtime.arena().getGameState()!=pl.mrstudios.deathrun.api.arena.enums.GameState.WAITING) {
             this.message(player,PREFIX+"<red>请先停止比赛，再设置赛道起点。"); return;
         }
-        Location target=player.getLocation().clone();
-        if(!target.getBlock().isPassable() || !target.clone().add(0,1,0).getBlock().isPassable()
-                || !target.clone().subtract(0,1,0).getBlock().getType().isSolid()) {
-            this.message(player,PREFIX+"<red>请站在安全实心地面上设置起点。"); return;
-        }
+        Location target = this.safeSetupSpawn(player);
+        if (target == null) return;
         Location previous=map.arenaRunnerStartLocation;
         map.arenaRunnerStartLocation=target;
         try {
@@ -2525,17 +2501,35 @@ public class CommandDeathRun {
         MapConfiguration.MapDefinition map = this.selectedMapForSetup(player, true);
         if (map == null || !this.playerInConfiguredMapWorld(player, map)) return;
         this.ensureMutableSetupCollections(map);
+        Location target = this.safeSetupSpawn(player);
+        if (target == null) return;
         for (int i=0; i<map.arenaCheckpoints.size(); i++) {
             Checkpoint cp=map.arenaCheckpoints.get(i);
             if (cp.id() != checkpointId) continue;
-            map.arenaCheckpoints.set(i,new Checkpoint(cp.id(),player.getLocation().clone(),cp.locations(),cp.name()));
-            map.arenaCustomCheckpointSpawns = new ArrayList<>(map.arenaCustomCheckpointSpawns);
+            var previousCheckpoints = new ArrayList<>(map.arenaCheckpoints);
+            var previousCustom = new ArrayList<>(map.arenaCustomCheckpointSpawns);
+            map.arenaCheckpoints.set(i,new Checkpoint(cp.id(),target,cp.locations(),cp.name()));
             if (!map.arenaCustomCheckpointSpawns.contains(checkpointId)) map.arenaCustomCheckpointSpawns.add(checkpointId);
-            this.configuration.map().save();
+            try {
+                pl.mrstudios.deathrun.config.AtomicConfigurationSave.save(this.configuration.map());
+            } catch (Exception failure) {
+                map.arenaCheckpoints = previousCheckpoints;
+                map.arenaCustomCheckpointSpawns = previousCustom;
+                this.plugin.getLogger().warning("[DeathRun] Checkpoint spawn save failed: " + failure);
+                this.message(player, this.configuration.language().commandMessageSpawnSaveFailed);
+                return;
+            }
             this.message(player, PREFIX + "<green>已保存检查点 #" + checkpointId + " 的复活位置和朝向。");
             return;
         }
         this.message(player, PREFIX + "<red>找不到检查点 #" + checkpointId);
+    }
+
+    private @Nullable Location safeSetupSpawn(@NotNull Player player) {
+        Location target = player.getLocation().clone();
+        if (pl.mrstudios.deathrun.classic.runner.SpawnSafety.isSafe(target)) return target;
+        this.message(player, this.configuration.language().commandMessageSpawnUnsafe);
+        return null;
     }
 
     private boolean validSpawnRole(
@@ -3635,7 +3629,7 @@ public class CommandDeathRun {
         int fromIndex = (currentPage - 1) * pageSize;
         int toIndex = Math.min(lines.size(), fromIndex + pageSize);
 
-        this.message(player, PREFIX + "<gray>Setup help page <white>" + currentPage + "</white>/<white>" + totalPages + "</white>");
+        this.message(player, PREFIX + "<gray>设置帮助 · 第 <white>" + currentPage + "</white>/<white>" + totalPages + "</white>");
 
         String content = java.lang.String.join("<br>", lines.subList(fromIndex, toIndex))
                 .replace("<version>", this.plugin.getDescription().getVersion());
@@ -4322,39 +4316,8 @@ public class CommandDeathRun {
         return map;
     }
 
-    private void normalizeCheckpointIds(
-            @NotNull MapConfiguration.MapDefinition map
-    ) {
-        if (map.arenaCheckpoints.isEmpty()) {
-            map.arenaFinishCheckpointId = null;
-            return;
-        }
-
-        Integer previousFinishId = map.arenaFinishCheckpointId;
-        int finishIndex = -1;
-        if (previousFinishId != null) {
-            for (int i = 0; i < map.arenaCheckpoints.size(); i++) {
-                if (map.arenaCheckpoints.get(i).id().equals(previousFinishId)) {
-                    finishIndex = i;
-                    break;
-                }
-            }
-        }
-
-        List<Checkpoint> reindexed = new ArrayList<>();
-        for (int i = 0; i < map.arenaCheckpoints.size(); i++) {
-            Checkpoint checkpoint = map.arenaCheckpoints.get(i);
-            reindexed.add(new Checkpoint(
-                    i + 1,
-                    checkpoint.spawn(),
-                    checkpoint.locations(),
-                    checkpoint.name()
-            ));
-        }
-
-        map.arenaCheckpoints = reindexed;
-        if (finishIndex >= 0 && finishIndex < map.arenaCheckpoints.size())
-            map.arenaFinishCheckpointId = map.arenaCheckpoints.get(finishIndex).id();
+    private void normalizeCheckpointIds(@NotNull MapConfiguration.MapDefinition map) {
+        pl.mrstudios.deathrun.arena.checkpoint.CheckpointOrder.normalize(map);
     }
 
     private int displayCheckpointNumber(

@@ -36,10 +36,18 @@ public class ArenaTeleportPadListener implements Listener {
         if (!event.getClickedBlock().getType().name().endsWith("_PRESSURE_PLATE"))
             return;
 
-        MapConfiguration.MapDefinition map = this.arenaManager.mapForPlayer(event.getPlayer());
-        if (map == null)
+        var player = event.getPlayer();
+        var runtime = this.arenaManager.runtimeForPlayer(player);
+        if (runtime == null || runtime.arena().getGameState() != pl.mrstudios.deathrun.api.arena.enums.GameState.PLAYING
+                || runtime.service().barrierTimerForDisplay() > 0)
             return;
+        var user = runtime.arena().getUser(player);
+        if (user == null || user.isEliminated() || user.getRole() == pl.mrstudios.deathrun.api.arena.user.enums.Role.SPECTATOR)
+            return;
+        MapConfiguration.MapDefinition map = runtime.map();
 
+        // ArenaBlockActionListener cancels PHYSICAL to suppress vanilla redstone.
+        // The configured pad is handled here independently of that cancellation.
         map.teleportPads
                 .stream()
                 .filter(teleportPad -> teleportPad.padLocation() != null
@@ -52,7 +60,15 @@ public class ArenaTeleportPadListener implements Listener {
                         && teleportPad.padLocation().getBlockY() == event.getClickedBlock().getY()
                         && teleportPad.padLocation().getBlockZ() == event.getClickedBlock().getZ())
                 .findFirst()
-                .ifPresent(teleportPad -> event.getPlayer().teleport(teleportPad.teleportLocation()));
+                .ifPresent(teleportPad -> {
+                    var target = teleportPad.teleportLocation().clone();
+                    if (!player.teleport(target.clone()) || this.arenaManager.runtimeForPlayer(player) != runtime
+                            || runtime.arena().getUser(player) != user) return;
+                    var actual = player.getLocation();
+                    if (!target.getWorld().equals(actual.getWorld()) || actual.distanceSquared(target) > 1.0) return;
+                    player.setVelocity(new org.bukkit.util.Vector());
+                    player.setFallDistance(0);
+                });
 
     }
 

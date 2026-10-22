@@ -103,6 +103,7 @@ public class LanguageConfiguration extends OkaeriConfig {
             "<reset> <b>*</b> <white>/dr setlobby",
             "<reset> <b>*</b> <white>/dr setbarrier (material)",
             "<reset> <b>*</b> <white>/dr addspawn <death/runner>",
+            "<reset> <b>*</b> <white>/dr runnerstart <map> <gray>保存赛道开局位置与朝向",
             "<reset> <b>*</b> <white>/dr trap add <type> (objects)",
             "<reset> <b>*</b> <white>/dr cp add",
             "<reset> <b>*</b> <white>/dr cp list",
@@ -113,6 +114,7 @@ public class LanguageConfiguration extends OkaeriConfig {
             "<reset> <b>*</b> <white>/dr cp setfinish <id>",
             "<reset> <b>*</b> <white>/dr cp points <id> <points>",
             "<reset> <b>*</b> <white>/dr cp move <id>",
+            "<reset> <b>*</b> <white>/dr cp setspawn <id> <gray>保存检查点复活位置与朝向",
             "<reset> <b>*</b> <white>/dr cp delete <id>",
             "<reset> <b>*</b> <white>/dr spawn add <runner/death>",
             "<reset> <b>*</b> <white>/dr spawn list <runner/death>",
@@ -153,6 +155,8 @@ public class LanguageConfiguration extends OkaeriConfig {
     public String commandMessageArenaNameSet = "<green>地图名称已设为 <name>。";
     public String commandMessageStartBarrierSet = "<green>起跑屏障已设置。";
     public String commandMessageWaitingLobbySet = "<green>等待位置已设置。";
+    public String commandMessageSpawnUnsafe = "<red>请站在安全实心地面上设置位置，避开液体、火焰、传送门及其他危险方块。";
+    public String commandMessageSpawnSaveFailed = "<red>位置保存失败，已回退本次修改。请检查配置目录和服务器日志。";
     public String commandMessageTeleportPadAdded = "<green>已添加传送台。";
         public String commandMessageSaveSuccess = "<green>地图配置已保存。";
     public String commandMessageTrapLookAtButton = "<red>请看向机关的激活按钮。";

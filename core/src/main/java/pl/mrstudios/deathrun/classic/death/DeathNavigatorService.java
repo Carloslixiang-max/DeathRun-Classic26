@@ -82,7 +82,14 @@ public final class DeathNavigatorService {
         Location target = pl.mrstudios.deathrun.classic.tobee.ToBeeCandidateProfileService.MAP_ID.equalsIgnoreCase(runtime.mapId())
                 ? pl.mrstudios.deathrun.classic.tobee.ToBeeCandidateProfileService.controlLanding(button.getWorld(), button)
                 : this.safeLandingNear(button, player.getLocation().getYaw(), player.getLocation().getPitch());
-        return target != null && player.teleport(target);
+        var user = runtime.arena().getUser(player);
+        if (target == null || !player.teleport(target.clone())
+                || runtime.arena().getUser(player) != user) return false;
+        var actual = player.getLocation();
+        if (!target.getWorld().equals(actual.getWorld()) || actual.distanceSquared(target) > 1.0) return false;
+        player.setVelocity(new org.bukkit.util.Vector());
+        player.setFallDistance(0);
+        return true;
     }
 
     private Location safeLandingNear(@NotNull Location button, float yaw, float pitch) {
@@ -103,15 +110,8 @@ public final class DeathNavigatorService {
             int y = baseY + offset[1];
             int z = baseZ + offset[2];
 
-            var feet = button.getWorld().getBlockAt(x, y, z);
-            var head = button.getWorld().getBlockAt(x, y + 1, z);
-            var floor = button.getWorld().getBlockAt(x, y - 1, z);
-
-            if (!feet.isPassable() || !head.isPassable() || !floor.getType().isSolid())
-                continue;
-
             Location target = new Location(button.getWorld(), x + 0.5, y, z + 0.5, yaw, pitch);
-            return target;
+            if (pl.mrstudios.deathrun.classic.runner.SpawnSafety.isSafe(target)) return target;
         }
 
         return null;

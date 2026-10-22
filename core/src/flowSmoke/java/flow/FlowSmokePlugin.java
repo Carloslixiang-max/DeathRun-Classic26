@@ -116,7 +116,8 @@ public final class FlowSmokePlugin extends JavaPlugin {
             });
             var settings = new PluginConfiguration();
             var language = new LanguageConfiguration(); language.arenaScoreboardEnabled = false;
-            var maps = new MapConfiguration(); maps.maps = new ArrayList<>(List.of(map));
+            var maps = new pl.mrstudios.deathrun.config.ConfigurationFactory(data).produce(MapConfiguration.class,"map.yml");
+            maps.maps = new ArrayList<>(List.of(map));
             configuration = new Configuration(settings, language, maps);
             wins = new WinMapManager() {
                 @Override public void giveWinMap(Player player, java.awt.image.BufferedImage image, int place, int time) {}
@@ -153,6 +154,7 @@ public final class FlowSmokePlugin extends JavaPlugin {
             try {
                 check(manager.isMapConfigured(map), "real map ready");
                 check(map.name.equals("To Bee Or Not To Bee"), "English map name");
+                DetailSmoke.setup(this);
                 // CI has already exercised exact courtyard migration and custom-location preservation.
                 Actor first = actor();
                 var vote = new ClassicVoteService(plugin, configuration, manager);
@@ -165,6 +167,7 @@ public final class FlowSmokePlugin extends JavaPlugin {
                 waiting(first);
                 check(first.location.equals(map.arenaWaitingLobbyLocation), "voted join reaches waiting lobby");
                 check(!first.location.equals(map.arenaRunnerSpawnLocations.getFirst()), "waiting differs from race spawn");
+                DetailSmoke.pad(this,first,false,"waiting");
                 var signs = new pl.mrstudios.deathrun.arena.sign.SignManager(plugin, manager, configuration);
                 manager.setSignManager(signs);
                 Actor queued=actor();
@@ -222,7 +225,20 @@ public final class FlowSmokePlugin extends JavaPlugin {
                 for(int slot:new int[]{1,2,3,5,6,7}) check(nav.actionOf(death.items[slot])==DeathNavigatorService.Action.ACTIVATE,"Death activation slot "+slot);
                 var handle=manager.runtimeForPlayer(death.player);
                 check(nav.previous(death.player,handle)==22 && nav.next(death.player,handle)==0,"Death navigation wraps 23 traps");
+                death.velocity=new Vector(.8,-2,.6); death.fallDistance=8;
                 check(nav.jump(death.player,handle),"Death Jumper reaches safe control landing");
+                check(death.velocity.lengthSquared()==0 && death.fallDistance==0,"Death Jumper clears stale movement and fall distance");
+                var deathControls=new pl.mrstudios.deathrun.arena.listener.DeathNavigatorListener(manager,plugin,server,configuration,trace);
+                deathControls.onInteract(new org.bukkit.event.player.PlayerInteractEvent(death.player,
+                        org.bukkit.event.block.Action.RIGHT_CLICK_AIR,death.items[8],null,
+                        org.bukkit.block.BlockFace.SELF,EquipmentSlot.OFF_HAND));
+                check(nav.selectedIndex(death.player,handle)==0,"offhand event cannot double-advance Death selection");
+                deathControls.onInteract(new org.bukkit.event.player.PlayerInteractEvent(death.player,
+                        org.bukkit.event.block.Action.RIGHT_CLICK_AIR,death.items[8],null,
+                        org.bukkit.block.BlockFace.SELF,EquipmentSlot.HAND));
+                check(nav.selectedIndex(death.player,handle)==1,"main-hand Death control remains available");
+                nav.previous(death.player,handle);
+                DetailSmoke.pad(this,runner,false,"start barrier");
                 var strafeListener=new pl.mrstudios.deathrun.arena.listener.ClassicStrafeListener(manager,plugin,trace);
                 strafeListener.onInteract(new org.bukkit.event.player.PlayerInteractEvent(runner.player,
                         org.bukkit.event.block.Action.RIGHT_CLICK_AIR, runner.items[3], null,
@@ -234,6 +250,14 @@ public final class FlowSmokePlugin extends JavaPlugin {
                 check(deaths.killRunner(runner.player,DeathRunDeathCause.values()[0])==null,"no death before barrier release");
                 for(int i=0;i<9;i++) round.run(); check(arena.getRemainingTime()==300,"barrier countdown preserves game time");
                 round.run(); check(round.barrierTimerForDisplay()==0 && arena.getRemainingTime()==299,"barrier releases and timer starts");
+                DetailSmoke.pad(this,runner,true,"Runner");
+                DetailSmoke.pad(this,death,true,"Death");
+                var oldVelocity=runner.velocity.clone();
+                strafeListener.onInteract(new org.bukkit.event.player.PlayerInteractEvent(runner.player,
+                        org.bukkit.event.block.Action.RIGHT_CLICK_AIR,runner.items[3],null,
+                        org.bukkit.block.BlockFace.SELF,EquipmentSlot.OFF_HAND));
+                check(strafe.remainingMillis(runner.player,ClassicStrafeService.Direction.LEFT)==0
+                        && runner.velocity.equals(oldVelocity),"offhand Strafe event cannot consume cooldown or change motion");
                 var floor=runner.location.clone().add(0,-1,0).getBlock();
                 var floorData=floor.getBlockData().clone();
                 try {
@@ -256,6 +280,7 @@ public final class FlowSmokePlugin extends JavaPlugin {
                     check(result.remainingLives()==remaining && result.eliminated()==(remaining==0),"ten-life budget, remaining="+remaining);
                 }
                 check(user.getRole()==SPECTATOR && runner.allowFlight,"zero lives becomes spectator");
+                DetailSmoke.pad(this,runner,false,"eliminated spectator");
                 check(strafe.remainingMillis(runner.player,ClassicStrafeService.Direction.LEFT)==0,"elimination clears cooldown");
                 waitingBed(runner);
                 Actor finisher=forPlayer(arena.getRunners().getFirst().asBukkit());
@@ -293,6 +318,7 @@ public final class FlowSmokePlugin extends JavaPlugin {
                 verifyRespawnAndFinishCallbacks();
                 Actor late=actor(); check(manager.joinMap(late.player,map.id)==ArenaManager.JoinResult.MATCH_IN_PROGRESS,"mid-game join blocked");
                 for(int i=0;i<60;i++) round.run(); check(arena.getGameState()==ENDING,"timer expires into ENDING");
+                DetailSmoke.pad(this,death,false,"ending");
                 for(Actor actor:active()) waitingBed(actor);
                 for(int i=0;i<15;i++) round.run();
                 check(arena.getGameState()==WAITING && arena.getUsers().isEmpty(),"settlement returns empty room to WAITING");
@@ -449,7 +475,8 @@ public final class FlowSmokePlugin extends JavaPlugin {
         final Location original; Location location, rejectTarget, redirectSource, redirectDestination;
         ItemStack[] items=new ItemStack[36], armor=new ItemStack[4]; ItemStack offhand;
         final Player player; boolean online=true, allowFlight, flying;
-        GameMode mode=GameMode.SURVIVAL; int food=13, held; float saturation=3;
+        GameMode mode=GameMode.SURVIVAL; int food=13, held; float saturation=3, fallDistance;
+        final List<String> messages=new ArrayList<>();
         Vector velocity=new Vector(); Inventory opened;
         java.util.function.Consumer<PlayerTeleportEvent> teleportHook;
         final Map<org.bukkit.potion.PotionEffectType,PotionEffect> effects=new HashMap<>();
@@ -478,6 +505,12 @@ public final class FlowSmokePlugin extends JavaPlugin {
                 case "getHealth", "getMaxHealth" -> 20.0;
                 case "getFoodLevel" -> food; case "setFoodLevel" -> { food=(int)args[0]; yield null; }
                 case "getSaturation" -> saturation; case "setSaturation" -> { saturation=(float)args[0]; yield null; }
+                case "getFallDistance" -> fallDistance; case "setFallDistance" -> { fallDistance=(float)args[0]; yield null; }
+                case "sendMessage" -> {
+                    if(args!=null) for(Object value:args) messages.add(value instanceof net.kyori.adventure.text.Component c
+                            ? net.kyori.adventure.text.minimessage.MiniMessage.miniMessage().serialize(c) : String.valueOf(value));
+                    yield null;
+                }
                 case "isOnline" -> online; case "getAllowFlight" -> allowFlight; case "isFlying" -> flying;
                 case "setAllowFlight" -> { allowFlight=(boolean)args[0]; yield null; }
                 case "setFlying" -> { flying=(boolean)args[0]; yield null; }
