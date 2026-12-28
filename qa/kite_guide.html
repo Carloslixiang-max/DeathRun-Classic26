@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data:;font-src data:;object-src 'none';base-uri 'none';form-action 'none'">
+<title>三地巡游 · 死神跑酷实景图册</title>
+<style>
+:root{--paper:#f7f3e9;--ink:#123836;--ink2:#245552;--foam:#c0e8d2;--ivory:#fff9e9;--warm:#ffcf6d;--red:#a03627;--edge:#d3cebb;--smoke:#526460;--serif:"Noto Serif CJK SC","Songti SC",SimSun,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 "PingFang SC","Microsoft Yahei","Noto Sans CJK SC",system-ui,sans-serif}
+button,input,a{touch-action:manipulation;font:inherit}
+button{color:inherit;cursor:pointer;border:0;background:transparent;padding:0}
+a{color:inherit;text-underline-offset:4px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #da831e;outline-offset:3px}
+button:disabled{opacity:.35;cursor:default}
+button{transition:color .16s,background-color .16s}
+h1,h2,h3,h4,p,ul,figure,dl,dd{margin:0}
+h1,h2,h3{font-family:var(--serif);line-height:1.25;letter-spacing:.04em}
+h2{font-size:clamp(27px,3.2vw,43px)}h3{font-size:clamp(23px,2.5vw,33px)}
+img{width:100%;height:auto;display:block}
+.wrap{width:min(1212px,90%);margin-inline:auto}
+.row{display:flex;align-items:center;gap:14px}
+.across{justify-content:space-between}
+.kicker,.num,.out,.mark,.tt{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.kicker{display:block;font-weight:750;letter-spacing:.17em;color:var(--red);font-size:13px}
+.mast{height:76px}
+.brand{display:flex;gap:12px;align-items:center;text-decoration:none;font-weight:760;letter-spacing:.07em}
+.brand>svg{width:54px;height:48px}
+.brand b{color:#757667;font-weight:500;padding-left:14px;border-left:1px solid var(--edge);font-size:13px}
+nav{display:flex;gap:clamp(16px,3vw,46px)}
+nav a{font-size:14px;text-decoration:none;line-height:42px;border-bottom:2px solid transparent}
+nav a:hover{color:var(--red);border-color:currentColor}
+.cover{position:relative;isolation:isolate;overflow:hidden;background:var(--ink);color:var(--ivory);min-height:510px;display:grid;align-items:end}
+.cover>img{position:absolute;inset:0;object-fit:cover;width:100%;height:100%;z-index:-3;object-position:60% 40%}
+.cover:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(7,36,40,.96),rgba(7,35,37,.70) 27%,rgba(12,34,41,.07) 63%),linear-gradient(0deg,rgba(6,32,35,.63),transparent 47%)}
+.coverinner{padding:clamp(65px,6vw,101px) 0 clamp(45px,5vw,78px);position:relative}
+.cover .kicker{color:var(--warm);font-weight:650;letter-spacing:.32em}
+.cover .kicker:before{content:"";display:inline-block;width:62px;height:1px;background:currentColor;vertical-align:middle;margin-right:17px}
+h1{font-size:clamp(68px,8.7vw,125px);font-weight:900;line-height:1.3;letter-spacing:.065em;margin:14px 0}
+.seal{border:1px solid #f9d490;outline:2px solid #a13d29;background:#a13d29;color:white;font:bold 14px/1.12 var(--serif);writing-mode:vertical-rl;padding:6px 4px;align-self:center;letter-spacing:.18em}
+.lead{font-size:clamp(17px,1.55vw,21px);font-weight:530;letter-spacing:.04em;max-width:22em;text-shadow:0 1px 2px #142f2e}
+.actions{margin-top:35px;gap:28px}
+.cta{display:inline-flex;align-items:center;justify-content:center;color:#173934;background:#ffda85;text-decoration:none;font-weight:750;letter-spacing:.06em;gap:22px;border-radius:3px;min-height:49px;padding:9px 23px}
+.cta:hover{background:#ffedb5}
+.textbtn{border-bottom:1px solid currentColor;color:inherit;font-size:15px;text-decoration:none;min-height:36px}
+.corner{position:absolute;right:0;bottom:26px;letter-spacing:.12em;font-size:12px;color:#fff7ee}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:28px 0 0;border-block:1px solid var(--edge);padding:24px 0}
+.stats div{padding:1px 26px;border-left:1px solid var(--edge)}
+.stats div:first-child{border:0;padding-left:0}
+.stats dt{color:var(--smoke);font-size:14px}.stats dd{font:600 clamp(23px,2.5vw,34px)/1.4 var(--serif)}
+.stats small{font:500 15px/1.4 system-ui;margin-left:6px}
+.section{margin-top:clamp(60px,7vw,100px);scroll-margin:30px}
+.heading{margin-bottom:28px;align-items:end}
+.heading .kicker{margin-bottom:11px}
+.heading p{font-size:15px;color:var(--smoke);max-width:31em}
+.heading p strong{color:var(--ink)}
+.chip{display:inline-flex;padding:4px;background:#e9e4d6;border-radius:5px;gap:3px}
+.chip button{border-radius:3px;padding:9px 17px;min-width:82px;font-weight:700;font-size:15px;white-space:nowrap}
+.chip [aria-pressed=true],.chip button:hover{background:var(--ink);color:var(--ivory)}
+.chip button:hover:not([aria-pressed=true]){background:#dbd5bf;color:var(--ink)}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.32fr);gap:clamp(20px,4vw,60px);align-items:center}
+.suk{display:grid;min-height:310px;align-content:center;gap:18px}
+.suk>p{color:#3d5350}.suk ul{list-style:none;padding:0;display:grid}
+.suk li{display:grid;grid-template-columns:88px 1fr;align-items:start;border-top:1px solid var(--edge);padding:12px 0;gap:12px;font-size:15px}
+.suk b{color:var(--red)}
+.shot{background:#103737;position:relative;overflow:hidden;display:block;width:100%;border-radius:4px}
+.shot img{aspect-ratio:8/5;object-fit:cover}
+.shot:after{content:"＋";font-size:21px;color:white;background:rgba(14,43,42,.86);border-radius:50%;width:38px;height:38px;display:grid;place-items:center;position:absolute;right:13px;bottom:13px;border:1px solid #ffefbe88}
+.shot:hover:after{background:#a73b25}
+kbd,code{font:600 .96em/1.7 ui-monospace,monospace}
+kbd{font-size:14px;min-width:22px;display:inline-block;text-align:center;color:#18413d;background:#e9e2cf;border:1px solid #bcb699;border-bottom-width:3px;border-radius:4px;padding:0 5px}
+.brief{display:flex;align-items:start;gap:20px;padding:16px 22px;font-size:14px;margin-top:22px;background:#ece7d8;color:#3d5350;border-left:3px solid #9b392c}
+.brief b{color:var(--red);white-space:nowrap}
+.stops{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--edge);border:1px solid var(--edge);border-radius:5px 5px 0 0;overflow:hidden;border-bottom:0}
+.stops button{display:flex;align-items:center;justify-content:center;gap:11px;position:relative;font-weight:700;font-size:17px;letter-spacing:.04em;padding:18px 4px;background:var(--ivory)}
+.stops small{font:italic 15px/1.3 Georgia,serif;color:var(--red)}
+.stops button:hover{background:#eddbb9}
+.stops button[aria-pressed=true]{background:var(--ink);color:var(--warm)}
+.stops button[aria-pressed=true] small{color:var(--ivory)}
+.deck{background:var(--ink);border-radius:0 0 5px 5px;color:var(--ivory);padding:clamp(19px,3vw,40px)}
+.room{display:grid;grid-template-columns:1.26fr 1fr;align-items:center;gap:clamp(20px,3.8vw,65px)}
+.room .shot{border:1px solid #c0d1b561}
+.room h3{font-size:clamp(25px,2.8vw,39px);font-weight:680;margin:8px 0 17px}
+.room p{color:#e0eee7;font-size:16px}
+.room .kicker{color:var(--warm)}
+.devices{display:grid;gap:10px;margin:21px 0 0}
+.devices button{color:#edf4e9;padding:12px 15px;display:grid;gap:11px;grid-template-columns:auto 1fr;text-align:left;align-items:start;border:1px solid #4b716a;border-radius:4px;font-size:14px}
+.devices b{display:block;font-size:16px;letter-spacing:.05em;color:var(--warm);margin-bottom:2px}
+.devices small{background:#ffcf6d;border-radius:50%;color:#192f2e;width:25px;height:25px;display:grid;place-items:center;font-weight:800;margin-top:2px}
+.devices button:hover,.devices button[aria-pressed=true]{background:#28514a;border-color:var(--warm)}
+.devicehint{font-size:12px;color:#bdcec7;margin-top:9px;letter-spacing:.02em}
+.flight{margin-top:30px;padding-top:24px;border-top:1px solid #47706a}
+.flight h4{font-size:20px}
+.flight .chip{background:#092927}
+.flight .chip [aria-pressed=true]{background:#bfe9ce;color:#143c37}
+.flight .chip #gold[aria-pressed=true]{background:#ffce72;color:#423218}
+.flight .chip button{padding:6px 16px;font-size:14px}
+.readout{font-size:14px;color:#e5f0ea;margin-top:20px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.out{font-family:monospace;font-size:16px;color:var(--warm);white-space:nowrap}
+.canvasbox{position:relative;border-radius:5px;overflow:hidden;background:#092b2b;border:1px solid #43655f;aspect-ratio:2.72;margin:7px 0 17px}
+canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
+.playback{gap:18px}
+.playback button{min-height:44px;padding-inline:15px;border:1px solid #73958a;font-size:14px;border-radius:3px;flex:none;min-width:62px}
+.playback button:hover{background:#31564d}
+#play{font-weight:750;background:var(--foam);color:var(--ink);min-width:91px;border-color:var(--foam)}
+#play:hover{background:white}
+input[type=range]{display:block;flex:1;min-width:0;cursor:pointer;accent-color:var(--warm);width:100%;margin:0;min-height:42px}
+.keylist{display:flex;gap:24px;flex-wrap:wrap;font-size:13px;margin:11px 0;color:#e1eee4}
+.keylist span{display:flex;align-items:center;gap:7px}
+.keylist i{background:var(--foam);width:12px;height:12px;border-radius:2px}
+.keylist span:nth-child(2) i{background:var(--warm)}
+.keylist span:nth-child(3) i{background:#f07d5b}
+.keylist span:nth-child(4) i{background:none;border-bottom:2px dashed currentColor;height:7px;width:18px}
+.note{color:#c1d6ce;font-size:13px;line-height:1.85}
+.ledger{margin-top:25px;display:grid;grid-template-columns:1fr 1fr 1fr;border-block:1px solid var(--edge);padding:24px 0;gap:36px}
+.ledger p{font-size:14px;color:#405752;line-height:1.9}
+.ledger b{display:block;font-weight:700;font-size:17px;margin-bottom:3px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.gallery .shot:first-child{grid-column:1/3;grid-row:span 2}
+.gallery .shot:first-child img{height:100%}
+.gallery .shot img{transition:transform .4s}
+.gallery .shot:hover img{transform:scale(1.025)}
+.caption{position:absolute;text-align:left;bottom:0;left:0;width:100%;padding:35px 15px 15px;font-weight:750;background:linear-gradient(transparent,#062120eb);color:white;font-size:16px;letter-spacing:.04em}
+footer{border-top:1px solid var(--edge);margin-top:68px;padding:29px 0 40px;display:flex;justify-content:space-between;gap:20px;font-size:13px;color:var(--smoke)}
+footer a{white-space:nowrap}
+dialog{color:#fffdf4;width:min(1580px,96vw);border:0;background:#102c2a;padding:0;max-height:96dvh;max-width:96vw;box-shadow:0 20px 50px #00100a45}
+dialog::backdrop{background:#031614eb}dialog img{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-drag:none;object-fit:contain;max-height:calc(96dvh - 76px);margin:auto}
+dialog .row{padding:10px 18px;margin:auto;min-height:58px}
+dialog button{font-size:14px;white-space:nowrap;min-width:45px;min-height:41px;border:1px solid #91b9a3;border-radius:3px}
+dialog button:hover{background:#345752}
+#pictureTitle{flex:1;font-size:15px}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:960px){
+.wrap{width:92%}.mast{height:68px}
+.heading p{max-width:23em}
+.room,.panel{gap:22px;grid-template-columns:1fr 1fr}
+.devices button{padding:9px 12px}
+.room p,.suk>p{font-size:15px}
+.stats div{padding-inline:18px}
+.gallery{gap:10px}
+.suk{gap:12px}
+.suk li{font-size:14px;grid-template-columns:83px 1fr;padding:8px 0}
+}
+@media(max-width:760px){
+.wrap{width:90%}
+.mast{height:61px;gap:4px}
+.brand{font-size:14px;gap:7px}
+.brand>svg{width:39px}
+.brand b{display:none}nav{gap:14px}nav a{font-size:13px}
+.cover{min-height:0;display:block}
+.cover>img{height:clamp(235px,70vw,380px);object-position:56% center}
+.cover:before{background:linear-gradient(0deg,#123836 2%,transparent 55%);inset:0 0 auto;height:clamp(235px,70vw,380px)}
+.coverinner{padding:clamp(182px,54vw,312px) 0 30px}
+.cover .kicker{font-size:12px}.cover .kicker:before{width:29px}
+h1{font-size:clamp(59px,15vw,86px);margin:4px 0 9px}
+.lead{font-size:16px;max-width:none;letter-spacing:.01em}
+.corner{display:none}
+.actions{margin-top:20px;font-size:15px;gap:23px}
+.cta{padding:8px 17px;min-height:44px;gap:11px}
+.stats{grid-template-columns:1fr 1fr;row-gap:15px;padding:16px 0;margin-top:18px}
+.stats div{padding:0 0 0 19px}.stats div:nth-child(3){border:0;padding:0}
+.stats small{font-size:13px}
+.stats dt{font-size:13px}
+.heading{display:grid;gap:12px;margin-bottom:18px}
+.heading .kicker{font-size:11px;margin-bottom:7px}
+.heading p{max-width:none;font-size:14px}
+.suk{min-height:0}
+.panel,.room{grid-template-columns:1fr;gap:18px}
+.panel .shot{grid-row:1}
+.suk li{font-size:15px;grid-template-columns:86px 1fr}
+.brief{display:block;padding:13px 15px}
+.brief b{display:block;margin-bottom:4px}
+.chip{justify-self:start}
+.chip button{font-size:14px;padding:8px 16px}
+.stops{grid-template-columns:repeat(3,1fr)}.stops button{font-size:15px;letter-spacing:0;gap:7px;padding:12px 1px}
+.room h3{margin-bottom:12px}.deck{padding:16px}
+.devices{margin-top:14px}.devices button{font-size:14px}
+.flight{margin-top:19px;padding-top:16px}
+.flight .row.across{display:grid;gap:10px}
+.canvasbox{aspect-ratio:.60}
+.playback{gap:9px}.playback button{padding-inline:9px;min-width:46px}
+#play{min-width:68px}
+.keylist{gap:7px 15px;font-size:12px}
+.note{font-size:12px}
+.ledger{grid-template-columns:1fr;gap:14px;padding:19px 0}
+.gallery{grid-template-columns:repeat(2,1fr)}.gallery .shot:first-child{grid-row:auto}
+.caption{font-size:14px;padding:28px 10px 9px}
+.gallery .shot:after{width:24px;height:24px;font-size:17px;right:8px;bottom:9px}
+footer{display:grid;gap:8px;margin-top:41px}
+dialog .row{padding:8px;gap:7px}#pictureTitle{font-size:13px}dialog button{min-width:40px}
+}
+@media(max-width:355px){.brand>svg{width:31px}nav{gap:9px}.wrap{width:93%}.seal{font-size:12px}.stops small{display:none}.stats small{font-size:12px}.deck{padding:12px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.tour{margin-top:64px;border-top:1px solid #b8c6c3;padding-top:32px}
+.tour .title{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap}
+.tour .kicker {color:#235a89}
+#greenhouse .kicker {color:#99501c}
+.tour p{max-width:50rem;line-height:1.85;color:#465f5d}
+.tour ol{padding:0;display:grid;grid-template-columns:repeat(6,1fr);list-style:none;counter-reset:stage;gap:6px;margin:26px 0}
+.tour li {background:#e7eef0;padding:13px 6px;color:#12394e;text-align:center;border-top:2px solid #497ba0;font-weight:650}
+.tour li:before{counter-increment:stage;content:"0" counter(stage);font-size:.72rem;display:block;letter-spacing:.15em;color:#516d72;margin-bottom:5px}
+#greenhouse li{background:#e3eddf;border-color:#478670;color:#195844}
+.tour .gallery .shot:first-child{grid-column:span 2;grid-row:auto}
+.tour .gallery .shot:first-child img{aspect-ratio:3.2/1;object-position:center}
+@media(max-width:760px){.tour ol{grid-template-columns:repeat(3,1fr)}.tour .gallery .shot:first-child img{aspect-ratio:1.6/1}.tour{margin-top:40px}.tour .title{gap:6px}}
+</style>
+</head>
+<body id="top">
+<header class="wrap row across mast">
+<a class="brand" href="#top"><svg aria-hidden="true" viewBox="0 0 62 50">
+<path fill="#133d3b" d="M0 4 26 16 31 6 36 16 62 4 46 27 38 27 43 47 31 35 19 47 24 27 16 27Z"/>
+<path fill="#bf492e" d="M5 9 27 19 23 25 17 23ZM57 9 35 19 39 25 45 23ZM24 39 31 23 38 39 31 32Z"/>
+<path fill="#f1c169" d="m31 12 5 9-5 8-5-8Zm-19 1 11 6-6 1zm38 0-11 6 6 1z"/></svg>
+死神跑酷 <b>三地巡游</b></a>
+<nav aria-label="图册"><a href="#how">玩法</a><a href="#through">路线回放</a><a href="#scenes">三张图</a></nav>
+</header>
+<main>
+<div class="cover">
+<img id="hero" alt="燕子纸鸢飞过双塔之间的灯街，屋檐下是水面上的跑道">
+<div class="wrap coverinner">
+<span class="kicker">海港灯会 · 六门跑图册</span>
+<div class="row"><h1>纸鸢港</h1><span class="seal">试跑</span></div>
+<p class="lead">穿过灯笼与飞檐，抢先抵达摘星阁。<br>留心高台上的死神，他也在等你起跳。</p>
+<div class="row actions"><a class="cta" href="#through">跟着跑一遍 <span aria-hidden="true">↓</span></a><a class="textbtn" href="#how">先看怎么玩</a></div>
+<span class="corner">原版客户端 · 隔离服实景</span>
+</div></div>
+<div class="wrap">
+<dl class="stats">
+<div><dt>一局人数</dt><dd>2–8<small>人</small></dd></div>
+<div><dt>开局命数</dt><dd>10<small>条 / 跑者</small></dd></div>
+<div><dt>六段赛道</dt><dd>12<small>处机关</small></dd></div>
+<div><dt>比赛时间</dt><dd>4<small>分钟上限</small></dd></div>
+</dl>
+<section id="how" class="section">
+<div class="row across heading"><div><span class="kicker">壹 ／ 入场</span><h2>这局轮到谁守机关？</h2></div>
+<div class="chip" aria-label="角色切换" role="group"><button data-role="runner" aria-pressed="true">跑者</button><button data-role="death" aria-pressed="false">死神</button><button data-role="watch" aria-pressed="false">观战</button></div></div>
+<div class="panel">
+<div class="suk" aria-live="polite"><h3 id="roleName"></h3><p id="roleDesc"></p><ul id="roleSteps"></ul></div>
+<button class="shot" id="roleShot" aria-label="放大当前角色画面"><img id="roleImage" alt=""></button>
+</div>
+<div class="brief"><b>和朋友一起玩</b><span>2–6 人时有 1 名死神，7–8 人时有 2 名。各局轮换，优先抽到等得最久的人。默认等候 20 秒，开闸倒数 5 秒。进场前请先收好鼠标和合成栏里的物品。</span></div>
+</section>
+<section id="through" class="section">
+<div class="row across heading">
+<div><span class="kicker">贰 ／ 闯关</span><h2>六道门，两条路</h2></div>
+<p>选择一段赛道，对比宽台和金台。<br><strong>点机关名</strong>就能找到它在路上的位置。</p>
+</div>
+<div class="stops" id="stops" role="group" aria-label="选择赛道"></div>
+<div class="deck">
+<div class="room">
+<button class="shot" id="gateShot" aria-label="放大本关实景"><img id="gateImage" alt=""></button>
+<div><span class="kicker" id="gateScore"></span>
+<h3 id="gateName"></h3><p id="gateDesc"></p>
+<div class="devices" id="devices" role="group" aria-label="定位机关"></div>
+<div class="devicehint" id="hazard" aria-live="polite">点击机关，回放会停在它前方。</div>
+</div></div>
+<div class="flight">
+<div class="row across"><h4>试跑轨迹</h4><div class="chip" role="group" aria-label="试跑路线"><button id="wide" data-lane="wide" aria-pressed="true">宽台</button><button data-lane="gold" id="gold" aria-pressed="false">金台</button></div></div>
+<div class="readout"><span id="progress"></span><span class="out" id="time"></span></div>
+<div class="canvasbox"><canvas id="runway" role="img" aria-label="实测跑线与跳跃落点"></canvas></div>
+<div class="playback row">
+<button id="play" aria-pressed="false">▶ 回放</button>
+<input id="scrub" type="range" aria-label="调整回放进度" min="0" step="1" value="0">
+<button id="speed" aria-label="切换速度">1×</button><button id="rewind">重置</button>
+</div>
+<div class="keylist"><span><i></i>宽台</span><span><i></i>金台</span><span><i></i>机关区</span><span><i></i>空中轨迹</span></div>
+<p class="note" id="traceNote"></p>
+</div>
+</div>
+<div class="ledger">
+<div><b>前五道门各加 2 条命</b><p>摔下去或被致命机关击中扣 1 条命，回到上道门。到终点时，把剩余命数加到过门分里。</p></div>
+<div><b>第一名冲线后最多 60 秒</b><p>如果只剩半分钟，时间会照常走完。其他人仍可冲线，已经完赛的人可以观战。</p></div>
+<div><b>进度分与名次</b><p>六道门共 51 分。按默认 10 命，无伤完赛还能加 20 分。名次按冲线顺序排，死神要拦住全部跑者。</p></div>
+</div>
+</section>
+<section id="scenes" class="section">
+<div class="row across heading"><div><span class="kicker">叁 ／ 港景</span><h2>从高台看到灯火</h2></div><p>来自测试服的原版客户端截图。<br>点开大图后左右轻扫，也可以用方向键翻页。</p></div>
+<div class="gallery" id="gallery"></div>
+<article class="tour" id="snowline"><div class="title"><div><span class="kicker">肆 ／ 雪岭折返</span><h2>霜钟天梯</h2></div><code>/dr join frost-bells</code></div>
+<p>从松林出发，在钟楼间爬升十二格。冰面直道适合提速，转弯前要松开疾跑。过拱门时，地上的金箭头指着下一段桥。第一关别在蓝玻璃上犹豫，死神随时可以把桥面抽走。</p>
+<ol><li>松针站</li><li>冰川桥</li><li>风琴廊</li><li>月桂堡</li><li>霜雪港</li><li>极光钟楼</li></ol>
+<div class="gallery" id="alpine"></div></article>
+<article class="tour" id="greenhouse"><div class="title"><div><span class="kicker">伍 ／ 悬空温室</span><h2>星盘花园</h2></div><code>/dr join orrery</code></div>
+<p>绕过穹顶温室和空中水渠，朝着黄铜星盘折返。第三段有弹射和涨潮，提前想好落脚点。最后一关连着碎玉和落星两段暗板，看到第一个机关复位也别松懈。</p>
+<ol><li>月桂阶</li><li>晴雨亭</li><li>虹膜桥</li><li>水晶温室</li><li>萤火台</li><li>黄金星盘</li></ol>
+<div class="gallery" id="garden"></div></article>
+</section>
+<footer><p>三地巡游 · Minecraft Java 26.2 ｜ 小场默认配置<br>离线图册 · 实景来自隔离测试环境。上面列出的设置可由服主调整。<br><span id="stamp"></span></p><a href="#top">回到港口 ↑</a></footer>
+</div>
+</main>
+<dialog id="zoom" aria-label="赛道实景放大查看">
+<img alt="" id="zoomImg">
+<div class="row"><span id="pictureTitle" aria-live="polite" aria-atomic="true"></span><button id="prev" aria-label="前一张">←</button><button id="next" aria-label="后一张">→</button><button id="close" aria-label="关闭大图">关</button></div>
+</dialog>
+<script>
+"use strict";
+const layout=__KITE_LAYOUT__,pictures=__KITE_SHOTS__;
+const $=id=>document.getElementById(id), list=s=>Array.from(document.querySelectorAll(s));
+const roles={
+runner:["跑者","跑过每一道门","从露天栈桥出发。黄黑条纹后面有机关，第一次跑先找宽台，熟悉了再试金色小跳台。","runner-hud",[
+ ["4　5　6","选中羽毛，对空右键。依次是左冲、后撤、右冲，各冷却 60 秒。"],
+ ["落脚点","跳台有高低差，别只盯着水面。通过下一道门才能更新复活点。"],
+ ["冲线","按顺序穿过六道门。抢到第一名就赢得这一局。"]]],
+death:["死神","等他踏进黄线","站在跑道一侧的高台上，观察哪位跑者先进入机关区。提前触发会让他们有机会停下来等机关复原。","death-hud",[
+ ["1　9","箭头对空右键，选择上一个或下一个机关。"],
+ ["5","用回响碎片到达选中的机关台。看侧栏，确认机关名称和冷却。"],
+ ["烈焰粉","对空右键激活，或直接点金座上的石按钮。两名死神共享同一机关的冷却。"]]],
+watch:["观战","给还在跑的朋友加油","剩余命数归零或抵达终点后进入观战。飞到高处看看他们是如何选路的。","finish",[
+ ["观赛区","飞离赛道的观赛范围会回到终点看台。"],
+ ["成绩笺","本局的纸笺会在退出时收回。"],
+ ["离场","拿红床右键，比赛中也可以使用 <code>/dr leave</code>。恢复完成后再加入别的游戏。"]]]};
+const tips=[
+"黄黑线后是第一块活动木板。跨过警戒区再选路，过了第三块跳台还要留心横风。",
+"宽台逐级升高，第二块最高。金台较窄，落脚后先看准下一块的位置。",
+"碎冰后是水上跳台。不要停在最后一片警戒线上，水涨起来时原地不动也会中招。",
+"花伞的边缘缺少四个角。起跳前对准伞心，别在伞沿急转弯。",
+"灯灵会挡住去路。过了鼓面跳台，小心流沙减速，调整好步幅再冲过拱门。",
+"过完最后一组跳台仍有一道暗门。贴近终点时，先看警戒区的地板是否还在。"];
+const trapInfo=[
+"整段跳板暂时消失，等木板回来再起跳。","从机关台向外推开跑者，留点横向余量。",
+"脚踩灼热地板会掉命，先看地面再冲。","把人弹到空中。控制方向，落回跑道。",
+"冰面会碎裂，别在警戒区停步。","水会没过脚面。高处暂时安全，落水就扣命。",
+"火线会灼伤接触到的跑者。","花瓣标出的区域有危险，等花火散去。",
+"灯灵出现时不能穿过它守住的区域。","踩入流沙会减速，下一跳要重新留出助跑距离。",
+"爆竹短暂引燃，远离爆点再回来。","石板忽然抽走。越过这段再冲向门楼。"];
+const labels={hero:"燕子纸鸢与港门",lobby:"等候台",finish:"终点看台",horizon:"山海之间",operator:"高台与金座石按钮",night:"港湾入夜","runner-hud":"跑者视角","death-hud":"死神视角",start:"起跑栈道",loop:"长街鸟瞰",storm:"灯灵出现",parade:"高台看灯"};
+layout.stages.forEach(s=>labels["gate"+s.n]=s.gate);
+const sights={
+ alpine:["钟楼群落","迎客台","第一段冰面","金边跳台","雪岭缆车","高台机关","暮光终点"],
+ garden:["黄铜星盘","花庭等候台","初见晴雨亭","温室连桥","空中水渠","萤火台","回望终点"]
+};
+for(const [id,names] of Object.entries(sights))
+ names.forEach((n,i)=>labels[id+i]=(id==="alpine"?"霜钟天梯":"星盘花园")+" · "+n);
+const shots=Object.keys(labels).filter(n=>pictures[n]), write=(id,word)=>{$(id).textContent=word};
+const serial=n=>String(n).padStart(2,"0");
+function setPic(img,id){$(img).src=pictures[id];$(img).alt=labels[id]}
+let ix=0;const zoom=$("zoom");
+function display(n){
+ ix=(shots.length+n)%shots.length;
+ const key=shots[ix];
+ setPic("zoomImg",key);write("pictureTitle",serial(ix+1)+" / "+shots.length+"　"+labels[key]);
+}
+function show(id){pause();display(shots.indexOf(id));zoom.showModal()}
+$("next").onclick=()=>display(ix+1);
+$("prev").onclick=()=>display(ix-1);
+$("close").onclick=()=>zoom.close();
+zoom.onclick=e=>{
+ if(e.target!==zoom)return;
+ const box=zoom.getBoundingClientRect();
+ if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)zoom.close();
+};
+let swipe=null;
+const photo=$("zoomImg");
+photo.onpointerdown=e=>{
+ swipe=e.isPrimary&&e.pointerType==="touch"&&(!window.visualViewport||window.visualViewport.scale<=1.01)
+    ?{id:e.pointerId,x:e.clientX,y:e.clientY}:null;
+};
+photo.onpointercancel=()=>{swipe=null};
+photo.onpointerup=e=>{
+ const start=swipe;swipe=null;
+ if(!start||e.pointerId!==start.id||!zoom.open)return;
+ const dx=e.clientX-start.x,dy=e.clientY-start.y;
+ if(Math.abs(dx)>Math.max(42,Math.min(86,photo.clientWidth*.10),Math.abs(dy)*1.6))display(ix+(dx<0?1:-1));
+};
+zoom.onclose=()=>{swipe=null};
+zoom.addEventListener("keydown",e=>{
+ if(e.key==="ArrowRight" || e.key==="ArrowLeft"){e.preventDefault();display(ix+(e.key==="ArrowRight"?1:-1))}
+});
+function selectRole(role){
+ let [,title,desc,src,items]=roles[role];
+ write("roleDesc",desc);write("roleName",title);setPic("roleImage",src);
+ $("roleShot").onclick=()=>show(src);
+ $("roleSteps").innerHTML=items.map(([k,v])=>"<li><b>"+k+"</b><span>"+v+"</span></li>").join("");
+ list("[data-role]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.role===role));
+}
+list("[data-role]").forEach(b=>b.onclick=()=>selectRole(b.dataset.role));
+setPic("hero","hero");selectRole("runner");
+for (const [section,names] of Object.entries({
+ gallery:["horizon","lobby","hero","operator","night"],
+ alpine:sights.alpine.map((_,i)=>"alpine"+i),
+ garden:sights.garden.map((_,i)=>"garden"+i)
+}))for(let n of names){
+ const card=document.createElement("button");card.className="shot";card.setAttribute("aria-label","放大"+labels[n]);
+ card.innerHTML='<img alt="" loading="lazy"><span class="caption"></span>';
+ card.firstChild.src=pictures[n];card.lastChild.textContent=labels[n].split(" · ").pop();
+ card.onclick=()=>show(n);$(section).append(card);
+}
+let stage=0,lane="wide",frame=0,rate=1,playing=false,job=0,ref=0,from=0,chosen=-1;
+const canvas=$("runway"),ctx=canvas.getContext("2d"),range=$("scrub");
+const current=()=>layout.stages[stage],travel=()=>current()[lane],last=()=>travel().points.length-1;
+function pause(){
+ if(!playing)return;playing=false;cancelAnimationFrame(job);job=0;write("play","▶ 回放");$("play").setAttribute("aria-pressed","false");
+}
+function render(){
+ const d=current(),steps=travel().points;
+ const rect=canvas.getBoundingClientRect(),w=rect.width,h=rect.height;
+ if(w<=4||h<=4)return;
+ const pix=Math.min(3,window.devicePixelRatio||1);
+ if(canvas.width!==Math.round(w*pix)||canvas.height!==Math.round(h*pix)){canvas.width=Math.round(w*pix);canvas.height=Math.round(h*pix)}
+ ctx.setTransform(pix,0,0,pix,0,0);
+ ctx.clearRect(0,0,w,h);
+ const vertical=w<h, a=vertical?h:w, b=vertical?w:h, margin=Math.min(44,a*.065),dz=(a-2*margin)/41,dx=b/20;
+ const at=(x,z)=>vertical?[w*.5-(x-.5)*dx,h-margin-z*dz]:[margin+z*dz,h*.5-(x-.5)*dx];
+ const shape=(x,z,span,len,fill,edge=0)=>{
+  const [l,t]=at(x,z),[r,f]=at(x+span,z+len);
+  ctx.fillStyle=fill;ctx.fillRect(Math.min(l,r)+edge,Math.min(t,f)+edge,Math.abs(r-l)-edge*2,Math.abs(f-t)-edge*2)
+ };
+ const path=(a,b,stroke,size)=>{
+  ctx.strokeStyle=stroke;ctx.lineWidth=size;
+  ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke()
+ };
+ const dot=(p,r,fill,line,stroke=1.2)=>{
+  ctx.beginPath();ctx.arc(p[0],p[1],r,0,Math.PI*2);
+  if(fill){ctx.fillStyle=fill;ctx.fill()}if(line){ctx.lineWidth=stroke;ctx.strokeStyle=line;ctx.stroke()}
+ };
+ const label=([x,y],v,color="#fff4d7",sz=13)=>{
+  ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle=color;ctx.font="650 "+sz+"px system-ui,sans-serif";ctx.fillText(v,x,y)
+ };
+ for(let k=-9;k<=10;k+=1)path(at(k,0),at(k,41),"#163b3a",.55);
+ for(let z=0;z<=41;z+=1)path(at(-9,z),at(10,z),"#163b3a",.55);
+ for(const [x,z,up,pad] of d.tiles) {
+  let ink=pad===0?"#47726d":pad===1?"#a7dec5":"#ffd175";
+  shape(x,z,1,1,ink,.52);
+  if(up>0)shape(x,z,1,.12,"rgba(252,254,240,.72)",0);
+ }
+ d.devices.forEach((q,i)=>{
+   shape(q.x1,q.z1,q.x2-q.x1+1,q.z2-q.z1+1,i===chosen?"#ff9665":"#c26348",.6);
+   let z=(q.z1+q.z2+1)/2;
+   let x=q.x2+1.55;
+   if(x>8.3)x=q.x1-1;
+   path(at(x,z),at(q.x1<x?q.x2+.6:q.x1+.4,z),"#eb916f",1);
+   dot(at(x,z),Math.max(9,Math.min(15,dx*.76)),i===chosen?"#fff3d0":"#f09a70","#163b39");
+   label(at(x,z),q.n,"#102826",Math.max(11,Math.min(14,dx*.67)));
+ });
+ const arrows=["起","门"];
+ [0,40].forEach((z,i)=>{
+  path(at(-5,z+.5),at(6,z+.5),i?"#ffd36b":"#eff7d7",2.5);
+  label(at(.5,z+(i?1.84:-.86)),arrows[i],i?"#ffd573":"#eef5de",13)
+ });
+ // World +X is to the runner's left when looking down the +Z track.
+ const tint=lane==="wide"?"#d2ffe4":"#ffda72";
+ const position=p=>at(p[0],p[1]);
+ ctx.lineJoin="round";ctx.lineCap="round";
+ for(const done of [false,true]){
+  let offset=done?0:frame,stop=done?frame:last();
+  for(let j=offset+1;j<=stop;j++)path(position(steps[j-1]),position(steps[j]),done?"#18362e":"rgba(12,36,34,.52)",done?5.2:4.5);
+  for(let j=offset+1;j<=stop;j++){
+   const p=steps[j], flying=!p[3]||!steps[j-1][3];
+   if(!flying||j%3!==0)path(position(steps[j-1]),position(p),done?tint:"rgba(255,251,235,.71)",done?2.6:1.6)
+  }
+ }
+ for(let i=1;i<steps.length;i++){
+  if(steps[i][3]&&!steps[i-1][3]) dot(position(steps[i]),Math.min(4.3,dz*.29),tint,"#183733",1.3)
+ }
+ const p=steps[frame],loc=position(p);
+ const sz=Math.min(8,dx*.42);
+ if(!p[3])dot(loc,sz+5+2*p[2],null,"#fffbda",1.6);
+ dot(loc,sz+1,"#153531","#fffae0",2.3);
+ dot(loc,sz*.56,tint);
+}
+function draw(){
+ const t=travel();
+ range.value=frame;
+ write("progress",(lane==="wide"?"宽台":"金台")+" · 本段 "+t.jumps+" 跳");
+ write("time",(frame/20).toFixed(2)+" / "+(last()/20).toFixed(2)+" 秒");
+ range.setAttribute("aria-valuetext",(frame/20).toFixed(2)+" 秒");
+ render();
+}
+function tick(ts){
+ if(!playing)return;
+ frame=Math.min(last(),from+Math.max(0,Math.floor((ts-ref)*rate/50)));
+ draw();
+ if(frame>=last())pause();else job=requestAnimationFrame(tick)
+}
+function marker(n){
+ chosen=n;
+ list("#devices button").forEach((b,k)=>b.setAttribute("aria-pressed",n===k));
+ write("hazard",n<0?"点机关名，回放会停在它前方。":"已定位到第 "+current().devices[n].n+" 号机关前方。");
+}
+function play(){
+ if(playing){pause();return}
+ if(frame===last())frame=0;
+ marker(-1);
+ playing=true;from=frame;ref=performance.now();
+ write("play","Ⅱ 暂停");$("play").setAttribute("aria-pressed","true");job=requestAnimationFrame(tick)
+}
+function seek(k){
+ pause();marker(k);
+ frame=Math.max(0,travel().points.findIndex(p=>p[1]>=current().devices[k].z1-1.3));draw()
+}
+function selectLane(k){
+ pause();
+ const ratio=last()>0?frame/last():0;
+ lane=k;range.max=last();
+ list("[data-lane]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lane===k));
+ if(chosen>=0){seek(chosen);return}
+ frame=Math.min(last(),Math.round(ratio*last()));draw();
+}
+function gate(i){
+ pause();stage=i;frame=0;chosen=-1;
+ const s=current(),name="gate"+s.n;setPic("gateImage",name);
+ $("gateShot").onclick=()=>show(name);
+ list("#stops button").forEach((b,k)=>b.setAttribute("aria-pressed",i===k));
+ write("gateName",s.gate);write("gateDesc",tips[i]);
+ write("gateScore",serial(i+1)+"　／　过门 +"+s.score+" 分"+(i<5?"　·　+2 命":"　·　剩余命数加分"));
+ $("devices").replaceChildren();
+ s.devices.forEach((d,k)=>{
+  const b=document.createElement("button");b.setAttribute("aria-pressed","false");
+  b.innerHTML="<small>"+d.n+"</small><span><b>"+d.name+"</b>"+trapInfo[d.n-1]+"</span>";
+  b.onclick=()=>seek(k);$("devices").append(b)
+ });
+ marker(-1);selectLane(lane)
+}
+layout.stages.forEach((s,i)=>{
+ const b=document.createElement("button");
+ b.innerHTML="<small>"+serial(i+1)+"</small>"+s.gate;
+ b.onclick=()=>gate(i);$("stops").append(b)
+});
+list("[data-lane]").forEach(b=>b.onclick=()=>selectLane(b.dataset.lane));
+$("play").onclick=play;
+$("rewind").onclick=()=>{pause();frame=0;marker(-1);draw()};
+$("speed").onclick=()=>{if(playing){ref=performance.now();from=frame}rate=rate===1?.5:rate===.5?2:1;write("speed",rate+"×");$("speed").setAttribute("aria-label","切换速度，当前 "+rate+" 倍")};
+range.oninput=()=>{pause();marker(-1);frame=Number(range.value);draw()};
+new ResizeObserver(()=>render()).observe(canvas.parentElement);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
+write("traceNote","实线表示地面移动，空心光圈表示跳跃中。点回放或拖动进度条，查看隔离服两名测试角色按每秒 20 次移动提交的路线。图中机关标出覆盖区，试跑时未开启。路线用于对照落点，耗时不代表真人纪录。");
+write("stamp","纸鸢港构建校验  "+layout.digest.slice(0,12)+"　·　轨迹已对照整局终点记录");
+gate(0);
+</script>
+</body>
+</html>

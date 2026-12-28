@@ -1,0 +1,11 @@
+name: RunPilot
+version: '1'
+main: own.lab.run.RunPilot
+api-version: '26.2'
+depend: [DeathRun]
+commands:
+  drtest:
+    permission: runpilot.local
+permissions:
+  runpilot.local:
+    default: false

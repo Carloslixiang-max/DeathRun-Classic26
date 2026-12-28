@@ -1,0 +1,12 @@
+# 可选的小场配置。移走本文件即可停用新赛道和旧图的小场覆盖。
+# harbor 为 true 时启用纸鸢港。maps 包含两张新赛道以及使用小场规则的旧赛道 ID。
+# 旧图最多开 8 座。2–6 人有 1 名死神，7–8 人有 2 名，余下的是跑者。
+format: 1
+harbor: true
+maps: [frost-bells, orrery, to-bee-or-not-to-bee]
+minimum: 2
+gather: 20
+barrier: 5
+seconds: 240
+lives: 10
+
